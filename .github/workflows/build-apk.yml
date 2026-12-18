@@ -22,6 +22,21 @@ jobs:
           distribution: temurin
           java-version: '21'
 
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses and install SDK 37
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          mkdir -p "$SDK_ROOT/licenses"
+          yes | sdkmanager --sdk_root="$SDK_ROOT" --licenses > /dev/null || true
+          sdkmanager --sdk_root="$SDK_ROOT" "platform-tools" "build-tools;37.0.0" || true
+          sdkmanager --sdk_root="$SDK_ROOT" "platforms;android-37" \
+            || sdkmanager --sdk_root="$SDK_ROOT" "platforms;android-37.0" \
+            || sdkmanager --sdk_root="$SDK_ROOT" --channel=3 "platforms;android-37" \
+            || sdkmanager --sdk_root="$SDK_ROOT" --channel=3 "platforms;android-37.0" \
+            || true
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
@@ -39,10 +54,10 @@ jobs:
       - name: Run unit tests
         run: |
           chmod +x gradlew
-          ./gradlew :app:testDebugUnitTest --tests com.example.ExampleUnitTest
+          ./gradlew :app:testDebugUnitTest --tests com.example.ExampleUnitTest --no-daemon --stacktrace
 
       - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug
+        run: ./gradlew :app:assembleDebug --no-daemon --stacktrace
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
