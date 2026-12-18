@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">FrameLens</string>
+    <string name="permission_title">Camera Access Needed</string>
+    <string name="permission_body">FrameLens analyzes your live viewfinder scene to suggest framing brackets, horizon leveling, and smart crops.</string>
+    <string name="permission_grant">Enable Camera</string>
+    <string name="permission_open_settings">Open App Settings</string>
+    <string name="permission_denied_note">Camera permission is required for the live viewfinder. Enable it in Settings to continue.</string>
+    <string name="scan_action">Scan</string>
+    <string name="scanning_status">Analyzing composition…</string>
+    <string name="capture_cd">Capture photo</string>
+    <string name="save_full">Save Full</string>
+    <string name="save_crop">Save Suggested Crop</string>
+    <string name="retry_action">Retry</string>
+    <string name="clear_guide_cd">Clear composition guide</string>
+    <string name="toggle_grid_cd">Toggle rule of thirds grid</string>
+    <string name="apply_zoom_fmt">Zoom %.1fx</string>
+    <string name="score_fmt">%d/10</string>
+    <string name="level_label">LEVEL</string>
+    <string name="saved_full_msg">Saved full photo to Gallery</string>
+    <string name="saved_crop_msg">Saved suggested crop to Gallery</string>
+    <string name="error_no_frame">Camera frame not ready yet. Please try again.</string>
+    <string name="error_offline">You appear offline. Connect to analyze framing.</string>
+    <string name="error_capture_failed">Could not capture photo. Please try again.</string>
+</resources>

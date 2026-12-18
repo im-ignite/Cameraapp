@@ -1,0 +1,6 @@
+{
+  "name": "FrameLens",
+  "description": "AI camera composition assistant with live framing guides, horizon tilt level, and smart crop capture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
